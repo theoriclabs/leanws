@@ -133,6 +133,9 @@ def rejections : Async Unit := do
   match ← Client.connect (URI.parse! "wss://127.0.0.1:1/") with
   | .error (.unsupportedScheme "wss") => pure ()
   | _ => throw (failure "wss should be unsupported")
+  match ← Client.connect (URI.parse! "ws:///path") with
+  | .error .missingHost => pure ()
+  | _ => throw (failure "empty host should fail with missingHost")
   match ← Client.connect (wsUri server) { subprotocols := ["x"], headers := Headers.empty.insert! "Origin" "https://ok.example" } with
   | .ok s => s.close  -- server offers none; the client accepts a plain connection
   | .error e => throw (failure s!"plain connect: {e}")

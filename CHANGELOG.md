@@ -5,6 +5,14 @@ are published as `vX.Y.Z` Git tags and GitHub releases.
 
 ## [Unreleased]
 
+### Changed
+
+- Requires Lean `v4.37.1`. Updated `Handshake.encode` for
+  `Std.Http.Internal.Encode.encode` (now writing directly into a
+  `ByteArray` instead of `Std.Http.Internal.ChunkedBuffer`) and handled
+  `Std.Http.URI.Host.empty` in `Client.socketAddress` as
+  `ConnectError.missingHost`.
+
 ## [0.4.0] - 2026-11-24
 
 ### Changed

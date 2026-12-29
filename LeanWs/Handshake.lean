@@ -215,7 +215,7 @@ def verify (res : Response.Head) (expectedAccept : String) (subprotocols : List 
 /-! ### Wire format -/
 
 private def encode [Std.Http.Internal.Encode .v11 α] (a : α) : ByteArray :=
-  (Std.Http.Internal.Encode.encode (v := .v11) Std.Http.Internal.ChunkedBuffer.empty a).toByteArray
+  Std.Http.Internal.Encode.encode (v := .v11) .empty a
 
 /-- Serialize a request head as HTTP/1.1 bytes. -/
 def encodeRequest (head : Request.Head) : ByteArray := encode head
