@@ -69,6 +69,7 @@ private def socketAddress (uri : URI) : Async (Except ConnectError Std.Net.Socke
     | .value p => p
     | _ => 80
   match auth.host with
+  | .empty => return .error .missingHost
   | .ipv4 addr => return .ok (.v4 { addr, port })
   | .ipv6 addr => return .ok (.v6 { addr, port })
   | .name name =>
